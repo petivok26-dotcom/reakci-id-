@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "author": "",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -130, "left": 140, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": -60, "left": 170, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": -110, "left": 260, "attrs": { "color": "green" } },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": 260, "left": 20, "attrs": { "pins": "i2c" } }
+  ],
+  "connections": [
+    [ "uno:7", "r1:2", "orange", [] ],
+    [ "r1:1", "led1:A", "orange", [] ],
+    [ "led1:C", "uno:GND.1", "black", [] ],
+    [ "btn1:1.l", "uno:2", "blue", [] ],
+    [ "btn1:2.r", "uno:GND.1", "black", [] ],
+    [ "lcd1:GND", "uno:GND.2", "black", [] ],
+    [ "lcd1:VCC", "uno:5V", "red", [] ],
+    [ "lcd1:SDA", "uno:A4", "green", [] ],
+    [ "lcd1:SCL", "uno:A5", "purple", [] ]
+  ],
+  "dependencies": {}
+}
